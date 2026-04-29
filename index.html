@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Science Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     FLASHCARD DATA — EDIT THIS SECTION TO ADD YOUR CONTENT
+     ============================================================
+     Each deck has: id, title, description, cards array.
+     Each card has: term (front) and definition (back).
+     You can use HTML inside term/definition (e.g. <code>, <br>).
+     ============================================================ -->
+<script>
+const DECKS = [
+  {
+    id: "deck-1",
+    title: "Systems Software: OS",
+    description: "The operating system and its six main tasks (MUMPUF).",
+    cards: [
+      {
+        term: "System software",
+        definition: "<span class='lead'>Divided into two categories:</span><ul><li>Operating systems</li><li>Utility software</li></ul>"
+      },
+      {
+        term: "Operating system (OS)",
+        definition: "<span class='lead'>Software that controls the computer's:</span><ul><li>Hardware</li><li>Software resources</li></ul>"
+      },
+      {
+        term: "MUMPUF",
+        compact: true,
+        definition: "<span class='lead'>The six main tasks of an OS:</span><ul><li><strong>M</strong> – Multitasking</li><li><strong>U</strong> – User Interface</li><li><strong>M</strong> – Memory Management</li><li><strong>P</strong> – Peripheral Management</li><li><strong>U</strong> – User Management</li><li><strong>F</strong> – File Management</li></ul>"
+      },
+      {
+        term: "Multitasking",
+        definition: "<ul><li>Runs <strong>multiple programs</strong></li><li>Rapidly <strong>switches</strong> between them</li><li>Each gets a <strong>small slice</strong> of processor time</li></ul>"
+      },
+      {
+        term: "User interface (UI)",
+        definition: "<ul><li>Provided by the OS</li><li>Allows the user to <strong>interact</strong> with the computer</li></ul>"
+      },
+      {
+        term: "Memory management",
+        definition: "<ul><li><strong>Allocates memory</strong> to applications</li><li>Closed programs are <strong>removed</strong> from memory</li><li>Closed programs stored in <strong>secondary storage</strong></li></ul>"
+      },
+      {
+        term: "Peripheral management",
+        definition: "<ul><li>OS uses <strong>device drivers</strong></li><li>Device drivers <strong>control peripherals</strong></li><li>They let the OS and peripheral <strong>communicate</strong></li></ul>"
+      },
+      {
+        term: "User management",
+        definition: "<ul><li>Creates and manages <strong>user accounts</strong></li><li>Manages <strong>usernames and passwords</strong></li><li>Assigns <strong>access levels</strong></li><li>Controls users' <strong>rights to files</strong></li></ul>"
+      },
+      {
+        term: "File management",
+        definition: "<span class='lead'>Manages how data is:</span><ul><li>Stored</li><li>Organised</li><li>Retrieved</li></ul><span class='lead' style='margin-top:10px'>Lets users:</span><ul><li>Create, move, copy, delete and rename files</li></ul>"
+      }
+    ]
+  },
+  {
+    id: "deck-2",
+    title: "Systems Software: Utility Software",
+    description: "Defragmentation, encryption and compression — the essential housekeeping tools.",
+    cards: [
+      {
+        term: "Utility software",
+        definition: "<ul><li>Performs the <strong>housekeeping</strong> (essential) tasks for the computer</li></ul>"
+      },
+      {
+        term: "Issues with a fragmented disk",
+        definition: "<ul><li>File stored in <strong>separate (non-contiguous) blocks</strong></li><li>Blocks are in <strong>different locations</strong> on the disk</li><li><strong>Reduces performance</strong></li><li>Takes <strong>longer to access</strong> the file</li></ul>"
+      },
+      {
+        term: "Defragmentation software",
+        definition: "<ul><li><strong>Analyses</strong> the disk for split files</li><li>Moves file parts into <strong>consecutive blocks</strong></li><li><strong>Groups free space</strong> together</li><li>Improves <strong>access speed</strong></li><li>Does <strong>not</strong> increase storage space</li></ul>"
+      },
+      {
+        term: "Encryption software",
+        definition: "<ul><li><strong>Scrambles data</strong> using a <strong>key</strong></li><li>If intercepted, data <strong>cannot be understood</strong></li><li>Does <strong>not stop interception</strong></li></ul>"
+      },
+      {
+        term: "Compression software",
+        definition: "<ul><li><strong>Compresses</strong> files stored on a device</li><li><strong>Decompresses</strong> files stored on a device</li><li>Reduces the <strong>amount of data</strong> in files</li><li>Saves <strong>secondary storage space</strong></li></ul>"
+      }
+    ]
+  },
+  {
+    id: "deck-3",
+    title: "Networks 1",
+    description: "Networks & connections, wired vs wireless, network hardware, LAN & WAN.",
+    cards: [
+      {
+        term: "Network",
+        definition: "<ul><li>A <strong>group of devices</strong> connected together</li><li>So they can <strong>communicate</strong> with each other</li><li>And <strong>share resources</strong></li></ul>"
+      },
+      {
+        term: "Network connection types",
+        definition: "<span class='lead'>A device can connect to a network by:</span><ul><li>A <strong>wired</strong> medium (e.g. cables)</li><li>A <strong>wireless</strong> medium (e.g. Wi-Fi)</li></ul>"
+      },
+      {
+        term: "Wireless – advantages",
+        definition: "<ul><li><strong>Mobility</strong> – devices can connect from anywhere</li><li><strong>Easy set up</strong> – no additional hardware needed</li><li>Reduced <strong>installation costs</strong></li><li><strong>Scalable</strong> – devices can be added with ease</li></ul>"
+      },
+      {
+        term: "Wireless – disadvantages",
+        definition: "<ul><li><strong>Slower / less reliable</strong> data transfer speeds</li><li><strong>Security risks</strong> – vulnerable to unauthorised access and hacking</li><li><strong>Interference</strong> – signal can be disrupted</li><li>Leads to an <strong>unstable connection</strong></li></ul>"
+      },
+      {
+        term: "Wired – advantages",
+        definition: "<ul><li><strong>Higher transfer speeds</strong> – faster and more consistent</li><li><strong>More secure</strong> – harder to intercept data</li><li><strong>Less interference</strong> – more stable connection</li><li>Lower chance of <strong>data loss</strong></li></ul>"
+      },
+      {
+        term: "Wired – disadvantages",
+        definition: "<ul><li><strong>Limited range</strong> – cables restrict how far devices can be</li><li><strong>Less flexible / mobile</strong> – devices cannot move freely</li><li><strong>More costly / complex</strong> to set up</li><li>Requires <strong>physical cabling</strong> and hardware installation</li></ul>"
+      },
+      {
+        term: "Network interface card (NIC)",
+        definition: "<ul><li>An <strong>internal hardware</strong> component</li><li>Enables a device to <strong>connect to a network</strong></li><li>Can be <strong>wired or wireless</strong></li></ul>"
+      },
+      {
+        term: "Wireless access point (WAP)",
+        definition: "<ul><li>A device that allows devices to <strong>connect to a network</strong></li><li><strong>Wirelessly</strong>, via Wi-Fi</li></ul>"
+      },
+      {
+        term: "Advantages of a network",
+        definition: "<ul><li><strong>Hardware sharing</strong> – expensive devices (e.g. printers) can be shared</li><li><strong>File / resource sharing</strong> – users can access and share files</li><li><strong>Centralised backups</strong> – files backed up centrally on a server</li></ul>"
+      },
+      {
+        term: "Disadvantages of a network",
+        definition: "<ul><li><strong>High setup costs</strong> – cables and networking devices required</li><li><strong>Maintenance required</strong> – a network manager may be needed</li><li><strong>Security risks</strong> – malware or unauthorised access can spread</li></ul>"
+      },
+      {
+        term: "LAN (Local Area Network)",
+        definition: "<ul><li>Connects devices within a <strong>small geographical area</strong></li><li>e.g. a single <strong>building or site</strong></li><li>Usually <strong>owned and maintained</strong> by a single organisation</li></ul>"
+      },
+      {
+        term: "WAN (Wide Area Network)",
+        definition: "<ul><li>Created when <strong>two or more LANs</strong> are connected</li><li>Covers a <strong>large geographical area</strong></li><li>Often owned by <strong>multiple organisations</strong></li></ul>"
+      }
+    ]
+  },
+  {
+    id: "deck-4",
+    title: "Networks 2",
+    description: "Switches & MAC addresses, star topology, mesh topology.",
+    cards: [
+      {
+        term: "Switch",
+        definition: "<ul><li>Connects <strong>devices</strong> in a network</li><li>Allows them to <strong>communicate</strong></li><li>Records <strong>MAC addresses</strong> of connected devices in a table</li><li>Uses the table to direct data to the correct <strong>destination device</strong></li></ul>"
+      },
+      {
+        term: "MAC address",
+        definition: "<ul><li>A <strong>unique</strong> address</li><li>A <strong>permanent</strong> address</li><li>Used to <strong>identify a device</strong> on a network</li></ul>"
+      },
+      {
+        term: "Star topology",
+        definition: "<ul><li>Each device connects directly to a <strong>central switch</strong></li><li><strong>No direct connections</strong> exist between devices</li></ul>"
+      },
+      {
+        term: "Star topology – advantages",
+        definition: "<ul><li>If one device or cable fails, the rest of the network <strong>continues to function</strong></li><li>Each device has a <strong>dedicated connection</strong> to the switch</li><li>Allows for <strong>fast data transmission</strong></li></ul>"
+      },
+      {
+        term: "Star topology – disadvantages",
+        definition: "<ul><li>If the <strong>central switch fails</strong>, the entire network goes down</li><li>Extra <strong>cost</strong> of the central switch</li></ul>"
+      },
+      {
+        term: "Mesh topology",
+        definition: "<ul><li>Every device is connected directly to <strong>every other device</strong></li><li>If one connection breaks, data can route via an <strong>alternative path</strong></li></ul>"
+      },
+      {
+        term: "Mesh topology – advantages",
+        definition: "<ul><li><strong>No single point of failure</strong></li><li>Does <strong>not require a central switch</strong></li><li>Reduces <strong>cost and setup complexity</strong></li></ul>"
+      },
+      {
+        term: "Mesh topology – disadvantages",
+        definition: "<ul><li>No central management</li><li>Less <strong>control</strong> over data transfer and security</li><li>As the network grows, the number of <strong>connections increases</strong></li><li>Becomes <strong>increasingly impractical</strong></li></ul>"
+      }
+    ]
+  },
+  {
+    id: "deck-5",
+    title: "Networks 3",
+    description: "The internet, routers, IPv4 & IPv6 addressing.",
+    cards: [
+      {
+        term: "Internet",
+        definition: "<ul><li>The world's <strong>largest WAN</strong></li><li>A global network of <strong>interconnected networks</strong></li><li>Allows devices worldwide to <strong>communicate</strong></li></ul>"
+      },
+      {
+        term: "Router",
+        definition: "<ul><li>Assigns <strong>IP addresses</strong> to devices on the network</li><li><strong>Forwards</strong> data packets between networks</li><li><strong>Receives</strong> data packets between networks</li><li>Uses <strong>IP addresses</strong> to direct data</li><li>Maintains a <strong>routing table</strong></li><li>Identifies the <strong>most efficient path</strong> to a destination</li></ul>"
+      },
+      {
+        term: "IPv4 address",
+        definition: "<ul><li>A <strong>unique numerical</strong> address</li><li>Assigned to <strong>every device</strong> on a network</li><li>Written as <strong>four denary numbers</strong></li><li>Each between <strong>0 and 255</strong></li><li>Separated by <strong>dots</strong></li></ul>"
+      },
+      {
+        term: "IPv6 address",
+        definition: "<ul><li>A <strong>unique numerical</strong> address</li><li>Written as <strong>eight groups</strong></li><li>Each group has <strong>four hexadecimal digits</strong></li><li>Groups are separated by <strong>colons</strong></li></ul>"
+      }
+    ]
+  },
+  {
+    id: "deck-6",
+    title: "Networks 4",
+    description: "Servers, clients & URLs, network models, DNS, cloud storage.",
+    cards: [
+      {
+        term: "Server",
+        definition: "<ul><li>A <strong>computer</strong> that provides <strong>services and resources</strong></li><li>To other devices on a network</li></ul>"
+      },
+      {
+        term: "File server",
+        definition: "<ul><li><strong>Stores</strong> files</li><li><strong>Provides</strong> files to users</li></ul>"
+      },
+      {
+        term: "Email server",
+        definition: "<ul><li><strong>Stores</strong> emails</li><li><strong>Forwards</strong> emails</li><li>Some email servers <strong>filter out spam</strong></li></ul>"
+      },
+      {
+        term: "Database server",
+        definition: "<ul><li><strong>Stores</strong> databases</li><li><strong>Runs queries</strong></li><li>Allows data to be <strong>manipulated</strong></li></ul>"
+      },
+      {
+        term: "URL (Web) server",
+        definition: "<ul><li><strong>Stores</strong> webpages</li><li><strong>Provides</strong> webpages</li></ul>"
+      },
+      {
+        term: "Print server",
+        definition: "<ul><li>Provides <strong>printing services</strong> across the network</li><li>Manages <strong>print queues</strong></li></ul>"
+      },
+      {
+        term: "Client",
+        definition: "<ul><li>A <strong>program</strong> that runs on an <strong>end-user device</strong></li><li>e.g. a laptop or mobile phone</li></ul>"
+      },
+      {
+        term: "URL (Uniform Resource Locator)",
+        definition: "<ul><li>The <strong>address</strong> used to <strong>locate a specific resource</strong></li><li>On the <strong>internet</strong></li></ul>"
+      },
+      {
+        term: "Client-server network",
+        definition: "<ul><li>A client sends a <strong>request</strong> to a server</li><li>The server <strong>processes</strong> the request</li><li>The server sends a <strong>response</strong> back to the client</li></ul>"
+      },
+      {
+        term: "Peer-to-peer network",
+        definition: "<ul><li>Every device can <strong>share resources</strong> (e.g. files, software)</li><li>Peers communicate <strong>directly</strong></li><li><strong>No central server</strong></li><li>Devices must be <strong>switched on</strong> to share resources</li></ul>"
+      },
+      {
+        term: "Domain Name Server (DNS)",
+        definition: "<ul><li>When a <strong>URL</strong> is entered, it is sent to the <strong>local DNS</strong></li><li>The DNS searches its <strong>database</strong> for a matching IP address</li><li>The <strong>IP address</strong> is returned to the client</li></ul>"
+      },
+      {
+        term: "Higher-level DNS",
+        definition: "<ul><li>If the local DNS <strong>cannot find</strong> a matching IP address</li><li>The request is transferred to a <strong>higher-level DNS</strong></li><li>The higher-level DNS <strong>locates</strong> the IP address</li><li>Returns it to the <strong>local DNS</strong></li><li>The IP address is then passed back to the <strong>client</strong></li></ul>"
+      },
+      {
+        term: "DNS – error",
+        definition: "<ul><li>If an IP address is <strong>not found in any DNS</strong></li><li>An <strong>error message</strong> is sent to the client</li></ul>"
+      },
+      {
+        term: "DNS – webpage retrieval",
+        definition: "<ul><li>The client sends the <strong>IP address</strong> to the <strong>web server</strong></li><li>The web server <strong>processes</strong> the request</li><li>Returns the <strong>webpage data</strong> to the client</li></ul>"
+      },
+      {
+        term: "Cloud storage",
+        definition: "<ul><li>Lets users <strong>store and access</strong> data</li><li>From <strong>remote file servers</strong></li><li>Accessed via the <strong>internet</strong></li><li>Managed by <strong>hosts</strong></li></ul>"
+      },
+      {
+        term: "Host",
+        definition: "<ul><li>The <strong>organisation</strong> that owns and manages</li><li>The <strong>remote file servers</strong> on the cloud</li></ul>"
+      },
+      {
+        term: "Cloud storage – advantages",
+        definition: "<ul><li>Data is <strong>accessible from anywhere</strong> via the internet</li><li>A third party (host) manages <strong>security and backups</strong></li><li>A third party (host) manages <strong>infrastructure</strong></li></ul>"
+      },
+      {
+        term: "Cloud storage – disadvantages",
+        definition: "<ul><li>Requires a <strong>constant internet connection</strong></li><li>Data is <strong>vulnerable to hacking</strong> (reliant on third party)</li><li><strong>Less control</strong> over data (due to third party management)</li></ul>"
+      }
+    ]
+  },
+  {
+    id: "deck-7",
+    title: "Protocols",
+    description: "Network protocols, TCP/IP, the layered model, and standards.",
+    cards: [
+      {
+        term: "Network protocols",
+        definition: "<ul><li>A <strong>set of rules</strong></li><li>Determine how <strong>data is communicated</strong> between devices on a network</li><li>Provide <strong>common rules</strong> so different devices and software can communicate</li></ul>"
+      },
+      {
+        term: "HTTP (Hypertext Transfer Protocol)",
+        definition: "<ul><li>Protocol used for <strong>transferring webpages</strong></li><li>Between <strong>web servers and browsers</strong></li><li>Sets the rules for how browsers <strong>request</strong> webpages</li><li>Sets the rules for how servers <strong>respond</strong></li></ul>"
+      },
+      {
+        term: "HTTPS (Hypertext Transfer Protocol Secure)",
+        definition: "<ul><li>The <strong>secure</strong> version of HTTP</li><li><strong>Encrypts data</strong> between browsers and servers</li><li>Sensitive data (e.g. passwords, card details) <strong>cannot be understood</strong> if intercepted</li></ul>"
+      },
+      {
+        term: "SMTP (Simple Mail Transfer Protocol)",
+        definition: "<ul><li>Used for <strong>sending emails</strong></li><li>Between <strong>email servers</strong> across the internet</li></ul>"
+      },
+      {
+        term: "IMAP (Internet Message Access Protocol)",
+        definition: "<ul><li>Allows emails to be accessed from <strong>multiple devices</strong></li><li>Emails remain <strong>synchronised on the server</strong></li></ul>"
+      },
+      {
+        term: "POP (Post Office Protocol)",
+        definition: "<ul><li><strong>Downloads</strong> emails to the client device</li><li><strong>Removes</strong> them from the server</li></ul>"
+      },
+      {
+        term: "FTP (File Transfer Protocol)",
+        definition: "<ul><li>Used to <strong>transfer files</strong> between a client and a server</li><li>Allows users to <strong>upload</strong> files to a remote server</li><li>Allows users to <strong>download</strong> files from a remote server</li></ul>"
+      },
+      {
+        term: "TCP (Transmission Control Protocol)",
+        definition: "<ul><li>Breaks data into <strong>packets</strong></li><li>Ensures packets are received in the <strong>correct order</strong></li></ul>"
+      },
+      {
+        term: "IP (Internet Protocol)",
+        definition: "<ul><li>Uses <strong>IP addresses</strong></li><li><strong>Routes packets</strong> from the sender to the destination</li></ul>"
+      },
+      {
+        term: "TCP/IP model layers",
+        definition: "<ul><li>Network communication is organised into <strong>layers</strong></li><li>The TCP/IP model has <strong>4 layers</strong></li><li>Different <strong>protocols</strong> operate at each level</li><li>Each layer has a <strong>specific function</strong></li></ul>"
+      },
+      {
+        term: "Benefits of using layers",
+        definition: "<ul><li>A layer can be <strong>changed</strong> without affecting the others</li><li>Problems can be <strong>troubleshot</strong> — related to a specific layer</li><li>Standardised layers allow hardware and software from <strong>different manufacturers</strong> to work together</li></ul>"
+      },
+      {
+        term: "Standards",
+        definition: "<ul><li>Used by <strong>(mostly) all manufacturers</strong></li><li>Allow <strong>compatibility</strong> between devices from different manufacturers</li><li>Allow <strong>interoperability</strong> between devices from different manufacturers</li></ul>"
+      },
+      {
+        term: "Standards vs protocols",
+        definition: "<ul><li>Protocols are a <strong>type of standard</strong></li><li>Specifically for how <strong>data is communicated</strong> between networks</li><li>Every <strong>protocol is a standard</strong></li><li>Not every <strong>standard is a protocol</strong></li></ul>"
+      }
+    ]
+  }
+];
+</script>
+<!-- ============================================================
+     END OF FLASHCARD DATA
+     ============================================================ -->
+
+<style>
+:root {
+  --bg: #f4efe6;
+  --surface: #fffdf8;
+  --ink: #1a1f2e;
+  --ink-soft: #4a5165;
+  --ink-muted: #8a8f9e;
+  --rule: #d9d2c2;
+  --accent: #b54a2a;
+  --accent-soft: #e8d4cc;
+  --gold: #c89c4a;
+  --shadow: 0 1px 2px rgba(26,31,46,.04), 0 8px 24px rgba(26,31,46,.06);
+  --shadow-lift: 0 2px 6px rgba(26,31,46,.08), 0 18px 48px rgba(26,31,46,.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(181,74,42,.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(200,156,74,.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.brand .dot {
+  color: var(--accent);
+}
+
+.meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- HOME / DECK PICKER ---------- */
+.home-intro {
+  margin-bottom: 48px;
+}
+
+.home-intro h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.home-intro h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.home-intro p {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.deck-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+
+.deck-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.deck-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.deck-card:hover::before {
+  transform: scaleY(1);
+}
+
+.deck-card .deck-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+}
+
+.deck-card .deck-title {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.deck-card .deck-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.deck-card .deck-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-top: auto;
+}
+
+/* ---------- STUDY VIEW ---------- */
+.study-view { display: none; }
+.study-view.active { display: block; }
+.home-view.hidden { display: none; }
+
+.study-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.15s;
+}
+
+.back-btn:hover { color: var(--accent); }
+
+.study-title {
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+
+.progress {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.progress-bar {
+  height: 2px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ---------- FLASHCARD ---------- */
+.card-stage {
+  perspective: 1800px;
+  margin-bottom: 32px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px 40px 28px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.card-face.back {
+  transform: rotateY(180deg);
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+.card-face.back .card-label {
+  color: var(--gold);
+}
+
+.card-content {
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: 640px;
+  align-self: center;
+  justify-self: center;
+  padding: 16px 0;
+}
+
+.card-content.compact {
+  font-size: clamp(15px, 2.2vw, 19px);
+  line-height: 1.45;
+}
+
+.card-face.back .card-content {
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.card-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.card-face.back .card-content code {
+  background: rgba(255,253,248,.1);
+  color: var(--gold);
+}
+
+.card-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.card-content ul:first-child {
+  margin-top: 0;
+}
+
+.card-content li {
+  padding-left: 1.2em;
+  position: relative;
+  margin-bottom: 0.35em;
+  line-height: 1.4;
+}
+
+.card-content li:last-child {
+  margin-bottom: 0;
+}
+
+.card-content li::before {
+  content: "";
+  position: absolute;
+  left: 0.25em;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.card-face.back .card-content li::before {
+  background: var(--gold);
+}
+
+.card-content .lead {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+  color: var(--ink-muted);
+}
+
+.card-face.back .card-content .lead {
+  color: rgba(255,253,248,.6);
+}
+
+.flip-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.card-face.back .flip-hint { color: rgba(255,253,248,.4); }
+
+/* ---------- CONTROLS ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-icon {
+  padding: 12px 14px;
+}
+
+.shortcuts {
+  text-align: center;
+  margin-top: 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.shortcuts kbd {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 2px 6px;
+  margin: 0 2px;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ---------- COMPLETE STATE ---------- */
+.complete {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.complete h2 {
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.complete h2 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.complete p {
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  font-size: 17px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+  .container { padding: 20px 16px 60px; }
+  .card-face { padding: 20px 22px 24px; }
+  .card { min-height: 320px; }
+  header { margin-bottom: 32px; }
+  .home-intro { margin-bottom: 36px; }
+  .study-title { width: 100%; order: -1; text-align: left; }
+  .study-header { gap: 12px; }
+  .shortcuts { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="brand">Flashcards<span class="dot">.</span></div>
+    <div class="meta">Computer Science</div>
+  </header>
+
+  <!-- ========== HOME VIEW ========== -->
+  <section class="home-view" id="homeView">
+    <div class="home-intro">
+      <h1>Pick a deck<br>to <em>study</em>.</h1>
+      <p>Tap any deck below to begin. Click cards to flip between term and definition. Use arrow keys to navigate.</p>
+    </div>
+
+    <div class="deck-grid" id="deckGrid"></div>
+  </section>
+
+  <!-- ========== STUDY VIEW ========== -->
+  <section class="study-view" id="studyView">
+    <div class="study-header">
+      <button class="back-btn" id="backBtn">← All decks</button>
+      <div class="study-title" id="studyTitle"></div>
+      <div class="progress" id="progress">0 / 0</div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="cardArea">
+      <div class="card-stage">
+        <div class="card" id="card">
+          <div class="card-face front">
+            <div class="card-label">Term</div>
+            <div class="card-content" id="termContent"></div>
+            <div class="flip-hint">Click to reveal</div>
+          </div>
+          <div class="card-face back">
+            <div class="card-label">Definition</div>
+            <div class="card-content" id="defContent"></div>
+            <div class="flip-hint">Click to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-icon" id="prevBtn" aria-label="Previous">←</button>
+        <button class="btn btn-primary" id="flipBtn">Flip card</button>
+        <button class="btn btn-icon" id="nextBtn" aria-label="Next">→</button>
+        <button class="btn" id="shuffleBtn">Shuffle</button>
+      </div>
+
+      <div class="shortcuts">
+        <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;·&nbsp; <kbd>Space</kbd> flip &nbsp;·&nbsp; <kbd>S</kbd> shuffle
+      </div>
+    </div>
+
+    <div class="complete" id="completeView" style="display:none">
+      <h2>Deck <em>complete</em>.</h2>
+      <p>Great work. Go again, shuffle, or pick another deck.</p>
+      <div class="controls">
+        <button class="btn btn-primary" id="restartBtn">Restart deck</button>
+        <button class="btn" id="shuffleRestartBtn">Shuffle &amp; restart</button>
+        <button class="btn" id="homeBtn">All decks</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ---------- STATE ----------
+let activeDeck = null;
+let cards = [];
+let index = 0;
+let flipped = false;
+
+// ---------- INIT HOME ----------
+function renderHome() {
+  const grid = document.getElementById('deckGrid');
+  grid.innerHTML = '';
+  DECKS.forEach((deck, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'deck-card';
+    btn.innerHTML = `
+      <div class="deck-num">${String(i + 1).padStart(2, '0')}</div>
+      <div class="deck-title">${deck.title}</div>
+      <div class="deck-desc">${deck.description}</div>
+      <div class="deck-count">${deck.cards.length} cards →</div>
+    `;
+    btn.addEventListener('click', () => openDeck(deck));
+    grid.appendChild(btn);
+  });
+}
+
+// ---------- OPEN / CLOSE DECK ----------
+function openDeck(deck) {
+  activeDeck = deck;
+  cards = [...deck.cards];
+  index = 0;
+  flipped = false;
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('studyView').classList.add('active');
+  document.getElementById('studyTitle').textContent = deck.title;
+  document.getElementById('completeView').style.display = 'none';
+  document.getElementById('cardArea').style.display = 'block';
+  renderCard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToHome() {
+  document.getElementById('homeView').classList.remove('hidden');
+  document.getElementById('studyView').classList.remove('active');
+  activeDeck = null;
+}
+
+// ---------- CARD RENDER ----------
+function renderCard() {
+  if (!cards.length) return;
+  const card = cards[index];
+  const termEl = document.getElementById('termContent');
+  const defEl = document.getElementById('defContent');
+  termEl.innerHTML = card.term;
+  defEl.innerHTML = card.definition;
+  termEl.className = 'card-content' + (card.compact ? ' compact' : '');
+  defEl.className = 'card-content' + (card.compact ? ' compact' : '');
+
+  flipped = false;
+  document.getElementById('card').classList.remove('flipped');
+
+  document.getElementById('progress').textContent = `${index + 1} / ${cards.length}`;
+  document.getElementById('progressFill').style.width =
+    `${((index + 1) / cards.length) * 100}%`;
+}
+
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('card').classList.toggle('flipped', flipped);
+}
+
+function nextCard() {
+  if (index < cards.length - 1) {
+    index++;
+    renderCard();
+  } else {
+    showComplete();
+  }
+}
+
+function prevCard() {
+  if (index > 0) {
+    index--;
+    renderCard();
+  }
+}
+
+function shuffle() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  index = 0;
+  renderCard();
+}
+
+function showComplete() {
+  document.getElementById('cardArea').style.display = 'none';
+  document.getElementById('completeView').style.display = 'block';
+  document.getElementById('progressFill').style.width = '100%';
+}
+
+function restart(shuffleFirst = false) {
+  cards = [...activeDeck.cards];
+  if (shuffleFirst) shuffle();
+  index = 0;
+  document.getElementById('cardArea').style.display = 'block';
+  document.getElementById('completeView').style.display = 'none';
+  renderCard();
+}
+
+// ---------- EVENTS ----------
+document.getElementById('card').addEventListener('click', flipCard);
+document.getElementById('flipBtn').addEventListener('click', flipCard);
+document.getElementById('nextBtn').addEventListener('click', nextCard);
+document.getElementById('prevBtn').addEventListener('click', prevCard);
+document.getElementById('shuffleBtn').addEventListener('click', shuffle);
+document.getElementById('backBtn').addEventListener('click', backToHome);
+document.getElementById('restartBtn').addEventListener('click', () => restart(false));
+document.getElementById('shuffleRestartBtn').addEventListener('click', () => restart(true));
+document.getElementById('homeBtn').addEventListener('click', backToHome);
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('studyView').classList.contains('active')) return;
+  if (document.getElementById('completeView').style.display === 'block') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  else if (e.key.toLowerCase() === 's') { e.preventDefault(); shuffle(); }
+});
+
+// ---------- BOOT ----------
+renderHome();
+</script>
+
+</body>
+</html>
